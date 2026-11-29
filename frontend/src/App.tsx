@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/AuthContext';
+import { canApproveAgentWork } from './utils/roles';
 
 const Projects = lazy(() => import('./pages/Projects'));
 const ProjectDetails = lazy(() => import('./pages/ProjectDetails'));
@@ -20,9 +21,12 @@ const Notifications = lazy(() => import('./pages/Notifications'));
 const Onboarding = lazy(() => import('./pages/Onboarding'));
 const Reports = lazy(() => import('./pages/Reports'));
 const DocumentsLinks = lazy(() => import('./pages/DocumentsLinks'));
+const CommandCenter = lazy(() => import('./pages/CommandCenter'));
+const ProjectDocs = lazy(() => import('./pages/ProjectDocs'));
 
 const Home = () => {
-  const { isDemo } = useAuth();
+  const { isDemo, user } = useAuth();
+  if (canApproveAgentWork(user?.role)) return <CommandCenter />;
   return isDemo ? <DemoDashboard /> : <Workday />;
 };
 
@@ -49,6 +53,8 @@ function App() {
             <Route path="onboarding" element={<Onboarding />} />
             <Route path="projects" element={<Projects />} />
             <Route path="projects/:id" element={<ProjectDetails />} />
+            <Route path="docs" element={<ProjectDocs />} />
+            <Route path="docs/:projectId" element={<ProjectDocs />} />
             <Route path="documents-links" element={<DocumentsLinks />} />
             <Route path="completed" element={<CompletedProjects />} />
             <Route path="team" element={<Team />} />

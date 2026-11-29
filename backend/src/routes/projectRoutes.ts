@@ -48,6 +48,13 @@ import { runAgentSchema, updateKnowledgeDocumentSchema, updatePlanDraftSchema } 
 import { createMilestone, listMilestones } from '../controllers/hierarchyController';
 import { createMilestoneSchema } from '../utils/validators';
 import { getProjectCaseStudy } from '../controllers/caseStudyController';
+import {
+  archiveProjectPage,
+  createProjectPage,
+  listProjectPages,
+  reorderProjectPages,
+  updateProjectPage,
+} from '../controllers/projectPagesController';
 
 const router = express.Router();
 
@@ -77,6 +84,12 @@ router.post('/:id/restore', requireManager, restoreProject);
 router.route('/:id/updates')
   .post(upload.array('documents', 5), validateBody(addUpdateSchema), addUpdate)
   .get(getProjectUpdates);
+
+router.get('/:id/pages', listProjectPages);
+router.post('/:id/pages', createProjectPage);
+router.patch('/:id/pages/order', reorderProjectPages);
+router.patch('/:id/pages/:pageId', updateProjectPage);
+router.delete('/:id/pages/:pageId', archiveProjectPage);
 
 router.get('/:id/documents', listKnowledgeDocuments);
 router.post('/:id/documents', (req, res, next) => req.is('application/json') ? createKnowledgeDocument(req, res, next) : upload.array('documents', 5)(req, res, (error) => error ? next(error) : addProjectDocuments(req, res, next)));

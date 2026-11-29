@@ -99,7 +99,7 @@ const mapWorkspace = (workspace: any) => ({
       assignedTo: task.assigned_to, dueDate: task.due_date,
     })),
   })),
-  documents: workspace.documents.map((document: any) => ({
+  documents: workspace.documents.filter((document: any) => !String(document.document_type || '').startsWith('PAGE:')).map((document: any) => ({
     _id: document.id, projectId: document.project_id, documentType: document.document_type,
     title: document.title, createdBy: mapPerson(document.creator), createdAt: document.created_at,
     versions: (document.versions || []).map(mapDocumentVersion).sort((a: any, b: any) => b.version - a.version),

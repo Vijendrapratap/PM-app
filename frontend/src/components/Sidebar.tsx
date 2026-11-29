@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
-  Archive, BarChart3, Bell, Bot, CalendarCheck2, CalendarRange, CheckSquare2, FolderKanban,
+  Archive, BarChart3, Bell, BookOpen, Bot, CalendarCheck2, CalendarRange, CheckSquare2, FolderKanban,
   Lightbulb, Link2, LogOut, MessageSquareText, Target, Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -22,6 +22,7 @@ const Sidebar = () => {
 
   const linkClass = ({ isActive }: { isActive: boolean }) => `rail-link ${isActive ? 'active' : ''}`;
   const canCoordinate = canApproveAgentWork(user?.role) || isLead(user?.role);
+  const operator = canApproveAgentWork(user?.role);
   const isTeamMember = user?.platformRole === 'TEAM_MEMBER' || user?.role === 'Team Member';
   const isCEO = isSuperAdmin(user?.platformRole || user?.role);
 
@@ -39,7 +40,8 @@ const Sidebar = () => {
 
       <nav className="sidebar-nav">
         <span className="sidebar-section-label">Daily work</span>
-        <NavLink to="/" end className={linkClass} aria-label="Home"><Target size={19}/><span className="rail-tooltip">Home</span></NavLink>
+        <NavLink to="/" end className={linkClass} aria-label={operator ? 'Command' : 'Home'}><Target size={19}/><span className="rail-tooltip">{operator ? 'Command' : 'Home'}</span></NavLink>
+        <NavLink to="/docs" className={linkClass} aria-label="Project docs"><BookOpen size={19}/><span className="rail-tooltip">Project docs</span></NavLink>
         {!isCEO && <NavLink to="/workday?history=1" className={linkClass} aria-label="Work history"><CalendarRange size={19}/><span className="rail-tooltip">Work history</span></NavLink>}
         <NavLink to="/daily-todo" className={linkClass} aria-label="Tasks"><CheckSquare2 size={19}/><span className="rail-tooltip">Tasks</span></NavLink>
 

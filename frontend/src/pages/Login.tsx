@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { LogIn, Eye, EyeOff, Crown, Workflow, UserRound, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -16,16 +16,18 @@ const Login = () => {
   const [submitting, setSubmitting] = useState(false);
   const [showDemoHint, setShowDemoHint] = useState(false);
   const demoEnabled = import.meta.env.DEV;
+  const openHome = useRef(false);
 
   const launchDemo = (persona: DemoPersona) => {
+    openHome.current = true;
     startDemo(persona);
     navigate('/', { replace: true });
   };
 
   if (!loading && user) {
     if (user.onboardingRequired) return <Navigate to="/onboarding" replace />;
-    const redirectTo = (location.state as { from?: string } | null)?.from || '/';
-    return <Navigate to={redirectTo} replace />;
+    const from = openHome.current ? undefined : (location.state as { from?: string } | null)?.from;
+    return <Navigate to={from || '/'} replace />;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
