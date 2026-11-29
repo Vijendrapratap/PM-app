@@ -29,7 +29,7 @@ const Onboarding = () => {
 
   return <div className="onboarding-page animate-fade-in">
     <section className="onboarding-card">
-      <div className="onboarding-eyebrow">Welcome to Pratap AI Operations Studio</div>
+      <div className="onboarding-eyebrow">Welcome to codesstellar</div>
       <h1>Set up your workday, {user?.name?.split(' ')[0]}</h1>
       <p>Your role is <strong>{user?.designation || user?.role}</strong>{user?.department ? <> in <strong>{user.department}</strong></> : null}. This workspace uses one short daily rhythm.</p>
       <div className="onboarding-steps" aria-label="How daily work operates">

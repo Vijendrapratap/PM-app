@@ -28,9 +28,9 @@ const Sidebar = () => {
 
   return (
     <aside className="sidebar" aria-label="Primary navigation">
-      <NavLink to="/" className="sidebar-logo" aria-label="Pratap AI dashboard">
-        <span className="sidebar-logo-icon"><img src="/brand/pratap-ai-mark.png" alt="" /></span>
-        <span className="rail-tooltip">Pratap AI</span>
+      <NavLink to="/" className="sidebar-logo" aria-label="codesstellar">
+        <span className="sidebar-logo-icon"><img src="/brand/codesstellar-logo.png" alt="" /></span>
+        <span className="rail-tooltip">codesstellar</span>
       </NavLink>
 
       {!isCEO && <button type="button" onClick={handlePlanMyDay} className="sidebar-plan-cta" aria-label="Start my day">

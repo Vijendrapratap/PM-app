@@ -34,7 +34,7 @@ const Header = () => {
   return (
     <header className="header">
       <div className="header-context">
-        <span>Pratap AI</span>
+        <span>codesstellar</span>
         <strong>{current}</strong>
       </div>
 

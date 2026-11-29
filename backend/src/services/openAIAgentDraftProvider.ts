@@ -51,7 +51,7 @@ const hostedProvider = env.openRouterApiKey
       client: new OpenAI({
         apiKey: env.openRouterApiKey,
         baseURL: 'https://openrouter.ai/api/v1',
-        defaultHeaders: { 'HTTP-Referer': env.frontendUrl, 'X-Title': 'Pratap AI Operations Studio' },
+        defaultHeaders: { 'HTTP-Referer': env.frontendUrl, 'X-Title': 'codesstellar' },
       }),
     }
   : env.openAIApiKey

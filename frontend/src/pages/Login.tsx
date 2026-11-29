@@ -54,11 +54,11 @@ const Login = () => {
       <div className="auth-card demo-auth-card animate-fade-in">
         <div className="auth-header auth-brand-header">
           <div className="auth-brand-mark">
-            <img src="/brand/pratap-ai-mark.png" alt="Pratap AI" />
+            <img src="/brand/codesstellar-logo.png" alt="codesstellar" />
           </div>
           <div>
             <div className="auth-brand-eyebrow">AI delivery operating system</div>
-            <div className="auth-logo-title">Pratap AI Innovation</div>
+            <div className="auth-logo-title">codesstellar</div>
             <div className="auth-logo-sub">Project Hub</div>
           </div>
         </div>

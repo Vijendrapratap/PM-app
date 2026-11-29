@@ -154,7 +154,7 @@ const TodoFormModal = ({
     ? 'e.g. Weekly delivery review'
     : form.workType === 'UPDATE'
       ? 'e.g. Publish today’s LinkedIn post'
-      : 'e.g. Review Operations Studio task board';
+      : 'e.g. Review the codesstellar task board';
 
   return (
     <div className="modal-backdrop">

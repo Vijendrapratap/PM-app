@@ -150,7 +150,7 @@ cross join (values
   ('Send targeted LinkedIn connection requests','Connect with people who match today''s relationship or business goal.','MARKETING','TASK','WEEKDAYS','Medium',0,null,null,null,'LinkedIn'),
   ('Send email outreach batch','Send the prepared email batch and capture replies requiring follow-up.','MARKETING','UPDATE','WEEKDAYS','High',0,'12:00',null,null,'Email'),
   ('Record short-form product video','Record one useful video that can be adapted for LinkedIn and Instagram.','MARKETING','TASK','WEEKLY','High',2,null,null,null,'LinkedIn + Instagram'),
-  ('Move Pratap AI Operations Studio development forward','Review the current build, choose one shippable improvement and complete or clearly advance it.','DEVELOPMENT','TASK','DAILY','Critical',0,null,null,null,null),
+  ('Move codesstellar development forward','Review the current build, choose one shippable improvement and complete or clearly advance it.','DEVELOPMENT','TASK','DAILY','Critical',0,null,null,null,null),
   ('Daily leadership check-in','Review delivery risks, decisions and the next owner for each issue.','OPERATIONS','MEETING','WEEKDAYS','High',0,'10:00','10:30','Leadership team',null),
   ('Share daily leadership update','Summarize progress, blockers, decisions and tomorrow''s focus.','OPERATIONS','UPDATE','DAILY','High',0,'17:30',null,null,'Internal team')
 ) seed(title,description,domain_type,work_type,recurrence,priority,due_days,start_time,end_time,meeting_with,channel)

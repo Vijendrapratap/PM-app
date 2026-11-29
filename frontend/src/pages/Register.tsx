@@ -42,10 +42,10 @@ const Register = () => {
       <div className="auth-card animate-fade-in" style={{ maxWidth: '440px' }}>
         <div className="auth-header">
           <div className="sidebar-logo-icon">
-            <img src="/brand/pratap-ai-mark.png" alt="Pratap AI" />
+            <img src="/brand/codesstellar-logo.png" alt="codesstellar" />
           </div>
           <div>
-            <div className="auth-logo-title">Pratap AI Innovation</div>
+            <div className="auth-logo-title">codesstellar</div>
             <div className="auth-logo-sub">Project Hub</div>
           </div>
         </div>
