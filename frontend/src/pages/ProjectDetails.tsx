@@ -9,6 +9,7 @@ import CaseStudyPanel from '../components/CaseStudyPanel';
 import FinishProjectModal from '../components/FinishProjectModal';
 import ProjectActivityRail from '../components/ProjectActivityRail';
 import ProjectDocumentsPanel from '../components/ProjectDocumentsPanel';
+import ProjectDocs from './ProjectDocs';
 import ProjectMilestonePanel from '../components/ProjectMilestonePanel';
 import ProjectTaskList from '../components/ProjectTaskList';
 import { useAuth } from '../context/AuthContext';
@@ -140,7 +141,11 @@ const ProjectDetails = () => {
     {workspace === 'activity' && <ProjectActivityRail standalone project={project} updates={updates} dailyReports={dailyReports} canComment={Boolean(canContribute && !isCompleted)} onRefresh={refreshExecution}/>}
 
     {workspace === 'documents' && <>
-      <ProjectDocumentsPanel project={project} canManage={Boolean(canContribute && !isCompleted)} onRefresh={refreshExecution}/>
+      <ProjectDocs projectId={project._id} embedded />
+      <details className="project-files-fold">
+        <summary>Files and links</summary>
+        <ProjectDocumentsPanel project={project} canManage={Boolean(canContribute && !isCompleted)} onRefresh={refreshExecution}/>
+      </details>
       {isCompleted && <CaseStudyPanel projectId={project._id} canManage={canApproveAgentWork(user?.role)} canApprove={isSuperAdmin(user?.role)}/>}
     </>}
 

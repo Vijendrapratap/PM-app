@@ -1,6 +1,7 @@
 import { Search } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { canApproveAgentWork } from '../utils/roles';
 import NotificationBell from './NotificationBell';
 
 const BREADCRUMB_MAP: Record<string, string> = {
@@ -24,12 +25,16 @@ const Header = () => {
   const isProjectDetail = location.pathname.startsWith('/projects/') && location.pathname.length > 10;
   const current = isProjectDetail
     ? 'Project Details'
-    : BREADCRUMB_MAP[location.pathname] ?? 'Page';
+    : location.pathname.startsWith('/docs')
+      ? 'Project docs'
+      : location.pathname === '/' && canApproveAgentWork(user?.role)
+        ? 'Command'
+        : BREADCRUMB_MAP[location.pathname] ?? 'Page';
 
   return (
     <header className="header">
       <div className="header-context">
-        <span>Pratap AI</span>
+        <span>codesstellar</span>
         <strong>{current}</strong>
       </div>
 

@@ -367,6 +367,29 @@ export const agentWorkflowRepository = {
     };
   },
 
+  async renameDocument(id: string, title: string) {
+    const { error } = await supabase.from('project_knowledge_documents').update({ title, updated_at: new Date().toISOString() }).eq('id', id);
+    if (error) throw error;
+  },
+
+  async archiveDocument(id: string) {
+    const now = new Date().toISOString();
+    const { error } = await supabase.from('project_knowledge_documents').update({ archived_at: now, updated_at: now }).eq('id', id);
+    if (error) throw error;
+  },
+
+  async savePageVersion(id: string, content: string, structured: Record<string, unknown>) {
+    const { data, error } = await supabase
+      .from('project_knowledge_document_versions')
+      .update({ content, structured_content: structured, updated_at: new Date().toISOString() })
+      .eq('id', id)
+      .neq('status', 'Approved')
+      .select('id')
+      .maybeSingle();
+    if (error) throw error;
+    return data;
+  },
+
   async listReviewQueue() {
     const { data, error } = await supabase
       .from('agent_runs')
